@@ -1,0 +1,36 @@
+{
+  "name": "ravenna-project",
+  "version": "1.0.0",
+  "description": "Uma aplicação modular em JavaScript.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "dotenv": "^17.2.3",
+    "winston": "^3.18.3"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFilesAfterEnv": [
+      "<rootDir>/src/modules/setup.js"
+    ],
+    "coverageProvider": "v8",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/logger.js",
+      "!src/index.js",
+      "!src/modules/**/*.test.js",
+      "!src/modules/setup.js"
+    ]
+  }
+}

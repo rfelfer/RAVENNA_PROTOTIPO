@@ -1,0 +1,39 @@
+# Nome do workflow que aparecerá na aba "Actions" do GitHub
+name: Node.js CI
+
+# Define os gatilhos para a execução do workflow
+on:
+  # Executa em pushes para a branch 'main'
+  push:
+    branches: [ "main" ]
+  # Executa em pull requests direcionados à branch 'main'
+  pull_request:
+    branches: [ "main" ]
+
+# Define os jobs que serão executados
+jobs:
+  build:
+    # O tipo de máquina virtual para executar o job
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Faz o checkout do seu repositório para que o workflow possa acessá-lo
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configura o ambiente Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24' # Use a mesma versão do seu ambiente de desenvolvimento
+
+      # 3. Instala as dependências de forma limpa usando o package-lock.json
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. Executa os testes (e o relatório de cobertura)
+      - name: Run tests and coverage
+        run: npm run coverage
+        env:
+          # Passa a chave de API como uma variável de ambiente para o script de teste
+          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}

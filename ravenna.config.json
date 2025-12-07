@@ -1,0 +1,18 @@
+{
+  "modules": {
+    "calendar": {
+      "enabled": true
+    },
+    "note": {
+      "enabled": true,
+      "maxNotes": 100
+    },
+    "reminder": {
+      "enabled": true
+    },
+    "weather": {
+      "enabled": true,
+      "city": "Lisboa"
+    }
+  }
+}
